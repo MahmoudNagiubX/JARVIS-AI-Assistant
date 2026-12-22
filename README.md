@@ -1,102 +1,119 @@
-# BMO — Personal AI OS
+<a id="top"></a>
 
-A local-first, multimodal Personal AI Operating System with persistent memory, voice interaction, cross-device agents, room automation, and permission-controlled tool execution—built for Mahmoud's life, devices, projects, and room.
+<p align="center">
+  <img src="docs/images/banner.webp" alt="BMO: a personal AI that runs at home, on your own machines" width="100%" />
+</p>
 
-> **Current state:** Phase 4 and Phase 5A are closed and merged. ADR-0007 merged through PR #10 at `e8a2ddd6ecb4dac75b09fe6d96ec3071d270de41`: the Lenovo G450 is the temporary lightweight always-on control plane and the ASUS TUF remains the heavy AI and Windows plane. The Phase 1 VENOM repository foundation is in progress from `main`; the physical Lenovo Safety Gate remains incomplete. Phase 5B and Phase 6 remain blocked.
+<p align="center">
+  <a href="https://github.com/MahmoudNagiubX/JARVIS-AI-Assistant/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/MahmoudNagiubX/JARVIS-AI-Assistant/ci.yml?branch=main&style=flat-square&label=tests&logo=githubactions&logoColor=white" alt="Test status" /></a>
+  <img src="https://img.shields.io/badge/language-Python%203.12-0F766E?style=flat-square&logo=python&logoColor=white" alt="language: Python 3.12" />
+  <img src="https://img.shields.io/badge/API-FastAPI-0F766E?style=flat-square&logo=fastapi&logoColor=white" alt="API: FastAPI" />
+  <img src="https://img.shields.io/badge/status-in%20development-0F766E?style=flat-square" alt="status: in development" />
+</p>
 
-## Canonical documents
+<p align="center">
+  <a href="#overview"><b>Overview</b></a> &nbsp;•&nbsp; <a href="#features"><b>Features</b></a> &nbsp;•&nbsp; <a href="#how-it-works"><b>How it works</b></a> &nbsp;•&nbsp; <a href="#getting-started"><b>Getting started</b></a> &nbsp;•&nbsp; <a href="#documentation"><b>Documentation</b></a> &nbsp;•&nbsp; <a href="#limitations"><b>Limitations</b></a>
+</p>
 
-- [`docs/MASTER_PLAN.md`](docs/MASTER_PLAN.md) — architecture and full execution roadmap.
-- [`AGENTS.md`](AGENTS.md) — mandatory coding-agent rules.
-- [`docs/IMPLEMENTATION_STATUS.md`](docs/IMPLEMENTATION_STATUS.md) — current verified state and next task.
-- [`docs/phases/PHASE_01_LENOVO_CONTROL_PLANE_FOUNDATION.md`](docs/phases/PHASE_01_LENOVO_CONTROL_PLANE_FOUNDATION.md) — current Phase 1 scope and safety boundary.
-- [`docs/phase_reports/PHASE_01_LENOVO_FOUNDATION_REPORT.md`](docs/phase_reports/PHASE_01_LENOVO_FOUNDATION_REPORT.md) — in-progress evidence and validation record.
-- [`docs/adr/0007-restore-lenovo-temporary-control-plane.md`](docs/adr/0007-restore-lenovo-temporary-control-plane.md) — accepted temporary control-plane decision, resource policy, and migration plan.
-- [`docs/CODEX_WORKFLOW.md`](docs/CODEX_WORKFLOW.md) — current implementation and independent-review workflow.
+## Overview
 
-## Locked foundations
+BMO is a personal AI system built to run at home. A small computer that is always on keeps the accounts, approvals and memory. A stronger computer with a graphics card runs the language models. No paid API is required.
 
-- Python 3.12, FastAPI, PostgreSQL, pgvector, Flutter, and Docker Compose.
-- OpenJarvis behind a replaceable product-owned adapter.
-- Ollama with Qwen 3.5 4B as the initial primary model and BGE-M3 embeddings on the ASUS TUF; Qwen 3.5 9B is deferred.
-- Ubuntu Server 24.04.4 LTS AMD64, headless with no GUI, on the temporary Lenovo G450 control plane.
-- Home Assistant, Mosquitto MQTT, Pipecat, faster-whisper, openWakeWord, and local TTS.
-- No required paid API or monthly software subscription.
+> [!NOTE]
+> This is work in progress. [Implementation status](docs/IMPLEMENTATION_STATUS.md) records what is finished and what has been tested on real machines.
 
-## Device roles
+## Features
 
-### Lenovo G450 — temporary lightweight always-on control plane
+| Feature | State |
+| :--- | :--- |
+| **Accounts and devices** | Built. Each device is enrolled and can be removed |
+| **Conversations** | Built, text first |
+| **Tool permissions** | Built. Risky tools wait for the owner, and every decision is recorded |
+| **Local models** | Built, using Ollama through a replaceable gateway |
+| **Windows control** | Built. A small set of allowed actions on a Windows computer |
+| **Voice** | In review, not merged yet |
+| **Vision and room control** | Planned |
 
-Verified physical handoff baseline:
+## How it works
 
-- Core 2 Duo class CPU, verified as Intel Core 2 Duo T6500 with 2 cores.
-- Approximately 4 GiB RAM.
-- `/dev/sda`, Seagate ST9320325AS, approximately 298 GiB.
-- Physical RJ-45 Ethernet.
-- No useful AI GPU and no local heavy model.
-- Hostname `venom-server`, Linux user `venom`, and Ubuntu Server 24.04.4 LTS AMD64.
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#D3F1EC','primaryTextColor':'#1b1f24','primaryBorderColor':'#0F766E','lineColor':'#0F766E','edgeLabelBackground':'#ffffff'}}}%%
+flowchart LR
+    U[Your devices] --> S[Always-on server<br/>accounts, approvals, memory]
+    S --> D[(PostgreSQL and pgvector)]
+    S --> G[Computer with a graphics card<br/>language models]
+    S --> A{Risky tool?}
+    A -->|Owner approves| W[Tool runs]
+```
 
-It may host the Core API, identity, approvals, scheduler, audit/event coordination, Mosquitto MQTT, model-gateway/TUF health routing, notifications, service discovery, and backup coordination. Home Assistant and PostgreSQL/pgvector are conditional on measured safety, storage, RAM, and load acceptance. It uses Ubuntu Server 24.04.4 LTS AMD64 headlessly, private-LAN services, SSH, wired Ethernet, bounded logs, SMART monitoring, backups, and 24-hour then seven-day stability gates.
+If the stronger computer is off, the server keeps working and says that the models are unavailable.
 
-The owner-provided handoff records SSH reachability, UFW enabled with SSH allowed, clean SMART evidence, and the manual `~/venom` proof-of-life. Ethernet, memory, thermal, power, hardening, backup/restore, reboot, and stability gates remain incomplete.
+## Built with
 
-No final swap size is set before inspection. Docker and services are admitted gradually from measured memory and disk pressure; Redis, Kafka, Elasticsearch, Kubernetes, Prometheus, and Grafana require a later ADR and measured need.
+<p align="center">
+  <img src="https://img.shields.io/badge/Python%203.12-0F766E?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.12" />
+  <img src="https://img.shields.io/badge/FastAPI-0F766E?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/PostgreSQL-0F766E?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
+  <img src="https://img.shields.io/badge/pgvector-0F766E?style=for-the-badge" alt="pgvector" />
+  <img src="https://img.shields.io/badge/Ollama-0F766E?style=for-the-badge&logo=ollama&logoColor=white" alt="Ollama" />
+  <img src="https://img.shields.io/badge/Docker-0F766E?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
+  <img src="https://img.shields.io/badge/uv-0F766E?style=for-the-badge&logo=uv&logoColor=white" alt="uv" />
+</p>
 
-### ASUS TUF — heavy compute and Windows execution
+## Getting started
 
-The ASUS TUF remains the Windows workstation and GPU node for Ollama, Qwen models, embeddings, heavy voice/vision/indexing, browser automation, the Windows satellite, development, and benchmarks.
+### Requirements
 
-### Desktop PC status
+| What | Details |
+| :--- | :--- |
+| Python | 3.12 |
+| uv | Install it first. The setup scripts don't download it |
+| Docker | For PostgreSQL |
 
-The desktop PC is retained as a future control-plane upgrade or migration candidate. Its hardware records and ADR-0005 are preserved as historical evidence; it is not an active required node or Phase 5B prerequisite.
-
-### Historical branch boundary
-
-`phase-01/lenovo-foundation` remains audit history and must not be merged, rebased, force-pushed, rewritten, or reused. This repository-side foundation uses the new `phase-01/lenovo-control-plane-foundation` branch from current `main`; physical work remains a separate owner-authorized safety-gate activity.
-
-## Bootstrap
-
-Install `uv` through a trusted local process before running these scripts. They do not download or execute an installer.
-
-Linux/macOS/WSL:
+### Installation
 
 ```bash
-./scripts/bootstrap-dev.sh
-```
-
-Windows PowerShell:
-
-```powershell
-./scripts/bootstrap-dev.ps1
-```
-
-Manual:
-
-```bash
-uv python install 3.12
-uv lock
+git clone https://github.com/MahmoudNagiubX/JARVIS-AI-Assistant.git
+cd JARVIS-AI-Assistant
 uv sync --group dev --locked
-uv run python scripts/check.py
-```
-
-`make check` is an optional shorthand on systems with Make.
-
-## Local development
-
-```powershell
-uv sync --group dev --locked
-Copy-Item .env.example .env
+cp .env.example .env
 docker compose -f compose.dev.yml up -d
 uv run alembic upgrade head
 uv run uvicorn personal_ai_os.app:create_app --factory --host 127.0.0.1 --port 8000
-uv run python scripts/check.py
-docker compose -f compose.dev.yml down
 ```
 
-The API and PostgreSQL development service bind to localhost only. Keep `.env` local and use synthetic development credentials.
+The API and the database only listen on this computer. Keep `.env` private, and use made-up credentials for development.
 
-## Agent workflow
+### Tests
 
-Codex is the default implementation specialist. Independent review is read-only and required before owner merge; Mahmoud is the sole merge and architecture approval authority.
+```bash
+uv run python scripts/check.py
+```
 
-Read `docs/IMPLEMENTATION_STATUS.md` before every work session. Architecture changes require an accepted ADR, master-plan update, tests, and independent review.
+This runs the linter, type checks, tests and repository rules, the same as CI.
+
+## Documentation
+
+| Document | What it covers |
+| :--- | :--- |
+| [Master plan](docs/MASTER_PLAN.md) | Architecture and roadmap |
+| [Implementation status](docs/IMPLEMENTATION_STATUS.md) | What is built and verified |
+| [Server decision](docs/adr/0007-restore-lenovo-temporary-control-plane.md) | Why a small always-on computer runs the core |
+| [Agent rules](AGENTS.md) | Rules for coding agents |
+| [Contributing](CONTRIBUTING.md) and [security](SECURITY.md) | How to propose changes and report problems |
+
+The old `phase-01/lenovo-foundation` branch is kept as history and must not be merged.
+
+## Limitations
+
+- It is built for one owner and one home setup.
+- Local models need a computer with a capable graphics card.
+- The long stability checks on the server are still running, so it isn't ready to depend on.
+
+---
+
+<p align="center">
+  Built by <a href="https://github.com/MahmoudNagiubX"><b>Mahmoud Nagiub</b></a>, Software Engineering student at the Egyptian Chinese University
+  <br />
+  <a href="https://github.com/MahmoudNagiubX">GitHub</a> &nbsp;•&nbsp; <a href="https://www.linkedin.com/in/mahmoudnagiubb/">LinkedIn</a> &nbsp;•&nbsp; <a href="#top">Back to top</a>
+</p>
