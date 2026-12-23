@@ -19,6 +19,13 @@
 
 BMO is a personal AI system built to run at home. A small computer that is always on keeps the accounts, approvals and memory. A stronger computer with a graphics card runs the language models. No paid API is required.
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/animated/system-dark.svg" />
+    <img src="docs/animated/system-light.svg" alt="A request goes from a phone to the home server and the model computer. A risky tool waits until the owner approves." width="100%" />
+  </picture>
+</p>
+
 > [!NOTE]
 > This is work in progress. [Implementation status](docs/IMPLEMENTATION_STATUS.md) records what is finished and what has been tested on real machines.
 
@@ -84,13 +91,17 @@ uv run uvicorn personal_ai_os.app:create_app --factory --host 127.0.0.1 --port 8
 
 The API and the database only listen on this computer. Keep `.env` private, and use made-up credentials for development.
 
-### Tests
+<details>
+<summary><b>Tests</b></summary>
+<br />
 
 ```bash
 uv run python scripts/check.py
 ```
 
 This runs the linter, type checks, tests and repository rules, the same as CI.
+
+</details>
 
 ## Documentation
 
